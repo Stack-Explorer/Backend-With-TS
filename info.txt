@@ -1,0 +1,1 @@
+CSRF :- csrf attacks are in short manipulation attcaks done by hacker that tricks server that user is authenticated an duser is actually a user and can do anything he wants.
