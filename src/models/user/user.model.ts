@@ -1,37 +1,35 @@
-import { Schema, Document, model, Model } from "mongoose";
+import { Schema, model } from "mongoose";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-
-export interface IUser extends Document {
-    email: string,
-    username: string,
-    password: string,
-    generateRefreshToken(): string // user document
-}
-
-interface IUserModel extends Model<IUser> {
-    existsByEmailOrUsername({ email, username }: { email: string, username: string }): Promise<string | null>; // User Model
-    checkUserCredentials({ email, password }: { email: string, password: string }): Promise<IUser | null>;
-}
-
-const validationObj = {
-    type: String,
-    required: true,
-    trim: true,
-}
+import { type IUser, type IUserModel } from "./interface.js";
+import { authValidationObj, driverValidationObj } from "./constant.js";
 
 const userSchema = new Schema<IUser>({
     email: {
-        ...validationObj,
+        ...authValidationObj,
         unique: true
     },
     username: {
-        ...validationObj,
+        ...authValidationObj,
         unique: true
     },
     password: {
-        ...validationObj,
+        ...authValidationObj,
         select: false
+    },
+    firstName: {
+        ...driverValidationObj
+    },
+    lastName: {
+        ...driverValidationObj
+    },
+    driverLicenseImage: {
+        ...driverValidationObj,
+    },
+    role: {
+        type: String,
+        enum: ['driver', 'admin'],
+        required: true
     }
 },
     { versionKey: false }
@@ -55,7 +53,7 @@ userSchema.statics.checkUserCredentials = async function ({ email, password }) {
     return user;
 }
 
-userSchema.pre<IUser>('save', async function () {
+userSchema.pre('save', async function () {
     if (!this.isModified("password")) return
     this.password = await bcrypt.hash(this.password, 10)
 })

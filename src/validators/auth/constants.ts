@@ -1,0 +1,1 @@
+export const ROLES = ['driver' , 'admin'] as const

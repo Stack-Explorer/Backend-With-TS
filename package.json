@@ -10,7 +10,7 @@
     "mongoose": "^9.1.1",
     "zod": "^4.3.4"
   },
-  "name": "chat-app-backend",
+  "name": "IMS",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",

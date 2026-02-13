@@ -4,7 +4,8 @@ import { responseHandler } from "../utils/responseHandler.js";
 import { HttpStatus } from "../constants.js";
 import { ApiError } from "../utils/ApiError.js";
 import jwt, { type JwtPayload } from "jsonwebtoken"
-import { User, type IUser } from "../models/user.model.js";
+import { User } from "../models/user/user.model.js";
+import { type IUser } from "../models/user/interface.js";
 
 interface IDecodedToken extends JwtPayload {
     _id: string

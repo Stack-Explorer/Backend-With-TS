@@ -6,7 +6,6 @@ import { HttpStatus } from "../constants.js"
 
 export const validator = (schema: ZodObject) => {
     return asyncHandler(async (req: Request, res: Response, next: NextFunction) => {
-
         try {
             await schema.parseAsync(req.body)
             next();
@@ -16,6 +15,5 @@ export const validator = (schema: ZodObject) => {
                 return res.status(HttpStatus.BAD_REQUEST).json(new ApiError(errorMessage!)) 
             }
         }
-        
     })
 }

@@ -1,9 +1,10 @@
 import type { CookieOptions } from "express";
 
-export const DB_NAME = "chat-app";
+export const DB_NAME = "IMS";
 export const HttpStatus = {
     OK: 200,
     CREATED: 201,
+    NO_CONTENT : 204,
     BAD_REQUEST: 400, // sever copuld not understand request due to incorrect request syntax,
     UNAUTHORIZED: 401, // Needs Authentication
     PAYMENT_REQUIRED: 402, // Paymnet Required

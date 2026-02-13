@@ -1,6 +1,6 @@
 import express from "express";
 import { validator } from "../middlewares/validator.js";
-import { loginSchema, signupSchema } from "../validators/auth.validator.js";
+import { loginSchema,signupSchema } from "../validators/auth/validator.js";
 import { getUser, login, signup } from "../controllers/auth.controller.js";
 import { verifyJWT } from "../middlewares/verifyJWT.js";
 
